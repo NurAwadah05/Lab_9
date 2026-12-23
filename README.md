@@ -511,7 +511,7 @@ The Nmap results and existing Nessus evidence support the classification of this
 
 No additional interactive shell access was performed during this validation exercise. Authentication status was assessed using the existing Nessus evidence rather than an independent login test.
 
-### Evidence
+
 
 <img width="730" height="231" alt="image" src="https://github.com/user-attachments/assets/e60a8323-8064-4c0a-8376-3ab8662e3dd6" />
 
@@ -561,15 +561,18 @@ Therefore, the outdated service condition is confirmed. However, this is an addi
 
 https://www.postgresql.org/support/versioning/
 
-### Evidence
+
 
 <img width="722" height="232" alt="image" src="https://github.com/user-attachments/assets/bda25885-3cec-4699-b4fd-cbf2272b72af" />
+
 PostgreSQL Service Version Detection using Nmap.
 
 <img width="812" height="208" alt="image" src="https://github.com/user-attachments/assets/081b2d2a-c728-478c-aa41-c48493b1ca6b" />
+
 PostgreSQL End-of-Life Verification from Official Vendor Website.
 
 <img width="877" height="401" alt="image" src="https://github.com/user-attachments/assets/b37c4c66-e93f-411f-bec7-5fa32303db64" />
+
 PostgreSQL Server Detection in Nessus.
 
 ## Step 4: Final Verdict and Conclusion

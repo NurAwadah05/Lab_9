@@ -190,4 +190,141 @@ The scores differ because they use different CVSS versions and scoring assessmen
 
 <img width="858" height="207" alt="image" src="https://github.com/user-attachments/assets/8c2b08a0-e91c-4e6b-afd6-94b2283d028c" />
 
+## Step 3: CVSS Calculation and Vector Analysis
+
+### 3.1 VNC Server Weak Password
+
+**Professional Finding Name:** VNC Service Protected by a Weak Default Password
+
+The VNC service is protected by a weak default password, potentially allowing unauthorized remote access to the affected system.
+
+#### CVSS v3.1 Metric Analysis
+
+| Metric | Value | Justification |
+|---|---|---|
+| Attack Vector (AV) | Network (N) | Accessible through the network. |
+| Attack Complexity (AC) | Low (L) | No special conditions are required. |
+| Privileges Required (PR) | None (N) | No prior authorized privileges are required. |
+| User Interaction (UI) | None (N) | No victim interaction is required. |
+| Scope (S) | Unchanged (U) | Impact remains within the affected security authority. |
+| Confidentiality (C) | High (H) | Sensitive information could be accessed. |
+| Integrity (I) | High (H) | System information could be modified. |
+| Availability (A) | High (H) | System operations could be disrupted. |
+
+#### CVSS Calculation
+
+- Impact Score: 5.8731
+- Exploitability Score: 3.8870
+- Base Score: Roundup(5.8731 + 3.8870)
+- Final CVSS v3.1 Score: 9.8
+- Severity: Critical
+
+**CVSS Vector String:**
+
+`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H`
+
+#### CVE and CWE Identification
+
+- CVE ID: N/A
+- CWE ID: CWE-1392
+- CWE Name: Use of Default Credentials
+
+
+<img width="1528" height="482" alt="Screenshot 2026-12-23 212449" src="https://github.com/user-attachments/assets/e357d6c8-a7e5-4fc0-a274-0d0235c7d2c5" />
+
+
+### 3.2 SSL Version 2 and 3 Protocol Detection
+
+**Professional Finding Name:** Use of Deprecated and Insecure SSL Protocols (SSLv2 and SSLv3)
+
+The affected services support outdated SSL protocols containing cryptographic weaknesses that could expose sensitive communications.
+
+#### CVSS v3.1 Metric Analysis
+
+| Metric | Value | Justification |
+|---|---|---|
+| Attack Vector (AV) | Network (N) | Accessible through the network. |
+| Attack Complexity (AC) | High (H) | Requires specific protocol and traffic interception conditions. |
+| Privileges Required (PR) | None (N) | No prior authorized privileges are required. |
+| User Interaction (UI) | None (N) | No explicit victim action is assumed. |
+| Scope (S) | Unchanged (U) | Impact is assessed within the affected security authority. |
+| Confidentiality (C) | High (H) | Sensitive communications could be exposed. |
+| Integrity (I) | None (N) | Direct data modification has not been established. |
+| Availability (A) | None (N) | Service disruption has not been established. |
+
+#### CVSS Calculation
+
+- Impact Score: 3.5952
+- Exploitability Score: 2.2212
+- Base Score: Roundup(3.5952 + 2.2212)
+- Final CVSS v3.1 Score: 5.9
+- Severity: Medium
+
+**CVSS Vector String:**
+
+`CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N`
+
+#### CVE and CWE Identification
+
+- CVE ID: N/A
+- CWE ID: CWE-327
+- CWE Name: Use of a Broken or Risky Cryptographic Algorithm
+
+#### Score Comparison
+
+| Source | CVSS Version | Score | Severity |
+|---|---|---|---|
+| Nessus | 3.0 | 9.8 | Critical |
+| Manual Calculation | 3.1 | 5.9 | Medium |
+
+<img width="1530" height="510" alt="Screenshot 2026-12-23 212854" src="https://github.com/user-attachments/assets/51c367b1-a4d3-4924-a853-2ab83a26ce8c" />
+
+
+### 3.3 Debian OpenSSH/OpenSSL Package Random Number Generator Weakness (SSL)
+
+**Professional Finding Name:** Predictable Cryptographic Key Generation in Debian OpenSSL
+
+The affected OpenSSL versions use a predictable random number generator, resulting in weak cryptographic keys that could compromise sensitive encrypted information.
+
+#### CVSS v3.1 Metric Analysis
+
+| Metric | Value | Justification |
+|---|---|---|
+| Attack Vector (AV) | Network (N) | The vulnerability can be exploited remotely. |
+| Attack Complexity (AC) | Low (L) | Predictable key generation reduces attack complexity. |
+| Privileges Required (PR) | None (N) | No prior authorized privileges are required. |
+| User Interaction (UI) | None (N) | No victim interaction is required. |
+| Scope (S) | Unchanged (U) | Impact remains within the affected security authority. |
+| Confidentiality (C) | High (H) | Sensitive encrypted information could be exposed. |
+| Integrity (I) | None (N) | No integrity impact is assigned by NVD. |
+| Availability (A) | None (N) | No availability impact is assigned by NVD. |
+
+#### CVSS Calculation
+
+- Impact Score: 3.5952
+- Exploitability Score: 3.8870
+- Base Score: Roundup(3.5952 + 3.8870)
+- Final CVSS v3.1 Score: 7.5
+- Severity: High
+
+**CVSS Vector String:**
+
+`CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N`
+
+#### CVE and CWE Identification
+
+- CVE ID: CVE-2008-0166
+- CWE ID: CWE-338
+- CWE Name: Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)
+
+#### Score Comparison
+
+| Source | CVSS Version | Score | Severity |
+|---|---|---|---|
+| Nessus | 2.0 | 10.0 | Critical |
+| NVD | 3.1 | 7.5 | High |
+| Manual Calculation | 3.1 | 7.5 | High |
+
+
+<img width="1532" height="507" alt="image" src="https://github.com/user-attachments/assets/29e09aab-03af-4097-9dd3-61c3f314a274" />
 

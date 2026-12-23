@@ -115,4 +115,79 @@ Weak cryptographic key generation was detected on the target machine.
 <img width="942" height="692" alt="image" src="https://github.com/user-attachments/assets/f29a1379-f582-4c7e-b2e7-c4986ae25415" />
 
 
+# Lab 2 – CVE, CVSS & CWE Correlation Lab
+
+## Objective
+
+To understand and analyse vulnerabilities identified in Lab 1 through CVE identification, CVSS calculation, CWE mapping and exploitability assessment.
+
+## Step 1: Selection of Vulnerabilities from Lab 1
+
+Three vulnerabilities were selected from the previous vulnerability assessment conducted using Nessus Essentials on Metasploitable 2.
+
+| No. | Vulnerability | Category | CVSS Score | Severity |
+|---|---|---|---|---|
+| 1 | VNC Server 'password' Password | Service / Authentication | 10.0 (v2) | Critical |
+| 2 | SSL Version 2 and 3 Protocol Detection | Network Protocol | 9.8 (v3.0) | Critical |
+| 3 | Debian OpenSSH/OpenSSL Package Random Number Generator Weakness (SSL) | Cryptography | 10.0 (v2) | Critical |
+
+These vulnerabilities represent three different types of security weaknesses: weak authentication, insecure communication protocols and cryptographic weaknesses.
+
+## Step 2: CVE Identification and Verification
+
+### 2.1 VNC Server 'password' Password
+
+- CVE ID: N/A
+- CVE.org Verification: N/A
+- NVD Verification: N/A
+- Nessus Plugin ID: 61708
+
+No specific CVE ID is associated with this finding because it is related to weak password configuration.
+
+Reference: https://www.tenable.com/plugins/nessus/61708
+
+### 2.2 SSL Version 2 and 3 Protocol Detection
+
+- CVE ID: N/A
+- CVE.org Verification: N/A
+- NVD Verification: N/A
+- Nessus Plugin ID: 20007
+
+No specific CVE ID was listed in the Nessus scan result. This finding identifies the use of outdated and insecure SSL protocols, which are affected by multiple cryptographic weaknesses.
+
+<img width="712" height="481" alt="image" src="https://github.com/user-attachments/assets/eef1f1ef-5041-451f-b080-dd5973ea5035" />
+
+<img width="1176" height="736" alt="image" src="https://github.com/user-attachments/assets/34de9ba2-3b60-447e-8c13-1b40e30dbb81" />
+
+### 2.3 Debian OpenSSH/OpenSSL Package Random Number Generator Weakness (SSL)
+
+- CVE ID: CVE-2008-0166
+- CVE Status: Published
+- CVE.org Verification: Verified
+- NVD Verification: Verified
+- Nessus Plugin ID: 32321
+- CWE ID: CWE-338
+- CWE Name: Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)
+
+The vulnerability was verified using CVE.org and cross-checked with the National Vulnerability Database (NVD). The affected OpenSSL versions generate predictable random numbers, resulting in weak cryptographic keys.
+
+| Source | CVSS Version | Base Score | Severity |
+|---|---|---|---|
+| Nessus | 2.0 | 10.0 | Critical |
+| NVD | 3.1 | 7.5 | High |
+
+The scores differ because they use different CVSS versions and scoring assessments.
+
+#### References
+
+- CVE.org: https://www.cve.org/CVERecord?id=CVE-2008-0166
+- NVD: https://nvd.nist.gov/vuln/detail/CVE-2008-0166
+
+#### Evidence
+<img width="712" height="481" alt="image" src="https://github.com/user-attachments/assets/eef1f1ef-5041-451f-b080-dd5973ea5035" />
+
+<img width="1176" height="736" alt="image" src="https://github.com/user-attachments/assets/34de9ba2-3b60-447e-8c13-1b40e30dbb81" />
+
+<img width="858" height="207" alt="image" src="https://github.com/user-attachments/assets/8c2b08a0-e91c-4e6b-afd6-94b2283d028c" />
+
 

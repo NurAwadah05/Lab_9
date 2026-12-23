@@ -426,9 +426,179 @@ The affected SMTP and PostgreSQL services are accessible on ports 25 and 5432. N
 The affected services are accessible within the lab network. Nessus identified the cryptographic weakness associated with CVE-2008-0166. Exploitability depends on whether vulnerable cryptographic keys are still being used.
 
 
-## Overall Conclusion
+# Lab 3 – False Positive Validation Exercise
 
-This lab successfully analysed three vulnerabilities identified during Lab 1 through CVE verification, CVSS calculation, CWE mapping and lab environment verification.
+## Objective
 
-The results demonstrate that vulnerability severity scores do not necessarily represent actual risk or exploitability. Environmental conditions, service accessibility and attack requirements must also be considered.
+To manually validate vulnerability scanner findings and determine whether each finding is a True Positive, False Positive or Accepted Risk based on technical evidence.
 
+## Step 1: SSL Weak Cipher Validation
+
+### Scanner Finding
+
+- Vulnerability: SSL Version 2 and 3 Protocol Detection
+- Target IP: 192.168.56.104
+- Affected Ports: 25/TCP and 5432/TCP
+- Scanner: Nessus Essentials
+
+### Manual Validation
+
+The following Nmap command was executed to identify supported SSL/TLS protocols and cipher suites:
+
+`nmap --script ssl-enum-ciphers -p 25,5432 192.168.56.104`
+
+### Validation Results
+
+| Parameter | SMTP (Port 25) | PostgreSQL (Port 5432) |
+|---|---|---|
+| Port Status | Open | Open |
+| SSLv3 | Enabled | Enabled |
+| Weak Ciphers | Detected | Detected |
+| 3DES | Supported | Supported |
+| RC4 | Supported | Supported |
+| Observed Cipher Grade | F | F |
+
+### Verdict: True Positive (TP)
+
+### Technical Reasoning
+
+The Nmap results independently confirmed that both services support outdated SSLv3 and insecure cipher suites, including 3DES and RC4.
+
+The manual validation supports the original Nessus finding. Therefore, the SSL weak cipher finding is classified as a True Positive.
+
+SSLv2 was not independently confirmed by the captured Nmap output.
+
+<img width="596" height="812" alt="image" src="https://github.com/user-attachments/assets/df16ca53-d340-4951-9810-5752833a3731" />
+
+<img width="531" height="775" alt="image" src="https://github.com/user-attachments/assets/6604b247-8bf2-4370-8e7f-739d12a84f15" />
+
+
+## Step 2: Open Port with No Authentication Validation
+
+### Scanner Finding
+
+- Vulnerability: Bind Shell Backdoor Detection
+- Nessus Plugin ID: 51988
+- Target IP: 192.168.56.104
+- Affected Port: 1524/TCP
+- Severity: Critical
+
+### Manual Validation
+
+The following Nmap command was executed to verify the affected port and service:
+
+`nmap -sV -p 1524 192.168.56.104`
+
+### Validation Results
+
+| Parameter | Result |
+|---|---|
+| Port Status | Open |
+| Service | Bindshell |
+| Service Version | Metasploitable root shell |
+| Authentication | No authentication reported by Nessus |
+| Access Privilege | Root (UID 0) |
+
+### Verdict: True Positive (TP)
+
+### Technical Reasoning
+
+The Nmap scan confirmed that port 1524 was open and running a Metasploitable root shell service.
+
+The original Nessus output showed that the scanner successfully executed the identity command and obtained root-level privileges.
+
+The Nmap results and existing Nessus evidence support the classification of this finding as a True Positive.
+
+No additional interactive shell access was performed during this validation exercise. Authentication status was assessed using the existing Nessus evidence rather than an independent login test.
+
+### Evidence
+
+<img width="730" height="231" alt="image" src="https://github.com/user-attachments/assets/e60a8323-8064-4c0a-8376-3ab8662e3dd6" />
+
+
+<img width="640" height="285" alt="image" src="https://github.com/user-attachments/assets/5127e725-ed5c-443e-be10-fb62948a7187" />
+
+
+## Step 3: Outdated Service Validation
+
+### Scanner Finding
+
+- Finding: PostgreSQL Server Detection
+- Nessus Plugin ID: 26024
+- Target IP: 192.168.56.104
+- Port: 5432/TCP
+- Severity: Informational
+- Version: Unknown
+
+### Manual Validation
+
+The following Nmap command was executed to identify the service version:
+
+`nmap -sV -p 5432 192.168.56.104`
+
+### Validation Results
+
+| Parameter | Result |
+|---|---|
+| Port Status | Open |
+| Service | PostgreSQL |
+| Detected Version | 8.3.0 - 8.3.7 |
+| Final Release | 8.3.23 |
+| Vendor Support | No |
+| End-of-Life Date | 7 February 2013 |
+
+### Verdict: True Positive (Outdated Service)
+
+### Technical Reasoning
+
+Nessus detected the PostgreSQL service but did not identify its version.
+
+Manual validation using Nmap identified PostgreSQL version 8.3.0 - 8.3.7. The official PostgreSQL versioning policy confirmed that version 8.3 reached its end of life on 7 February 2013.
+
+Therefore, the outdated service condition is confirmed. However, this is an additional weakness identified through manual validation rather than a specific outdated service finding reported by Nessus.
+
+### Reference
+
+https://www.postgresql.org/support/versioning/
+
+### Evidence
+
+<img width="722" height="232" alt="image" src="https://github.com/user-attachments/assets/bda25885-3cec-4699-b4fd-cbf2272b72af" />
+PostgreSQL Service Version Detection using Nmap.
+
+<img width="812" height="208" alt="image" src="https://github.com/user-attachments/assets/081b2d2a-c728-478c-aa41-c48493b1ca6b" />
+PostgreSQL End-of-Life Verification from Official Vendor Website.
+
+<img width="877" height="401" alt="image" src="https://github.com/user-attachments/assets/b37c4c66-e93f-411f-bec7-5fa32303db64" />
+PostgreSQL Server Detection in Nessus.
+
+## Step 4: Final Verdict and Conclusion
+
+### 4.1 Validation Summary
+
+| No. | Finding | Validation Method | Verdict |
+|---|---|---|---|
+| 1 | SSL Weak Cipher | Nmap SSL Cipher Enumeration | True Positive |
+| 2 | Open Port with No Authentication | Nmap Service Detection and Nessus Evidence | True Positive |
+| 3 | Outdated PostgreSQL Service | Nmap Version Detection and Vendor Verification | Confirmed Additional Weakness |
+
+### 4.2 Technical Justification
+
+**SSL Weak Cipher**
+
+Nmap confirmed that SMTP and PostgreSQL services support outdated SSLv3 protocols and insecure cipher suites, including RC4 and 3DES.
+
+**Open Port with No Authentication**
+
+Nmap confirmed that port 1524 was open and running a root shell service. Existing Nessus evidence showed successful command execution with root privileges.
+
+**Outdated PostgreSQL Service**
+
+Nmap identified PostgreSQL version 8.3.0 - 8.3.7. The official vendor website confirmed that PostgreSQL 8.3 reached its end of life on 7 February 2013.
+
+### 4.3 Assessment Limitations
+
+- SSLv2 was not independently confirmed by Nmap.
+- No additional interactive authentication test was performed.
+- The outdated PostgreSQL version was identified through manual validation rather than a specific Nessus vulnerability finding.
+- No False Positive or Accepted Risk verdict was assigned because the available evidence did not support these classifications.

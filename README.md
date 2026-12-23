@@ -328,3 +328,107 @@ The affected OpenSSL versions use a predictable random number generator, resulti
 
 <img width="1532" height="507" alt="image" src="https://github.com/user-attachments/assets/29e09aab-03af-4097-9dd3-61c3f314a274" />
 
+
+## Step 4: CWE Mapping
+
+The three selected vulnerabilities were mapped to their corresponding Common Weakness Enumeration (CWE) categories to identify their underlying security weaknesses.
+
+| Vulnerability | CWE ID | CWE Name | Justification |
+|---|---|---|---|
+| VNC Server Weak Password | CWE-1392 | Use of Default Credentials | The service uses a weak default password that may allow unauthorized access. |
+| SSL Version 2 and 3 Protocol Detection | CWE-327 | Use of a Broken or Risky Cryptographic Algorithm | The service supports outdated SSL protocols containing insecure cryptographic mechanisms. |
+| Debian OpenSSH/OpenSSL RNG Weakness | CWE-338 | Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG) | The affected OpenSSL versions generate predictable cryptographic keys. |
+
+The first two CWE mappings were selected through manual analysis. CWE-338 was confirmed through NVD for CVE-2008-0166.
+
+### References
+
+<img width="1842" height="476" alt="image" src="https://github.com/user-attachments/assets/66f512ee-fdfa-45fd-8d77-d664c24ab0ee" />
+
+- https://cwe.mitre.org/data/definitions/1392.html
+
+  
+<img width="1797" height="667" alt="image" src="https://github.com/user-attachments/assets/8394e319-c871-4ee9-aedf-7705d49c9fef" />
+
+- https://cwe.mitre.org/data/definitions/327.html
+
+  <img width="1788" height="695" alt="image" src="https://github.com/user-attachments/assets/988c5806-605d-43d3-b62a-41ae77ca85b6" />
+
+- https://cwe.mitre.org/data/definitions/338.html
+
+## Step 5: Lab Environment Verification
+
+### 5.1 Network Connectivity Verification
+
+The connectivity between Kali Linux and Metasploitable 2 was verified using the following command:
+
+`ping -c 4 192.168.56.104`
+
+| Parameter | Result |
+|---|---|
+| Target IP | 192.168.56.104 |
+| Packets Transmitted | 4 |
+| Packets Received | 4 |
+| Packet Loss | 0% |
+| Average Response Time | 2.934 ms |
+| Connectivity | Successful |
+
+The target host was successfully reached without packet loss.
+
+<img width="542" height="191" alt="image" src="https://github.com/user-attachments/assets/6af3fc8d-2744-4b39-9313-b13b0f5d987a" />
+
+### 5.2 Service and Port Availability Verification
+
+The following Nmap command was executed to verify the availability of the affected services:
+
+`nmap -sV -p 25,5432,5900 192.168.56.104`
+
+| Port | State | Service | Version |
+|---|---|---|---|
+| 25/TCP | Open | SMTP | Postfix smtpd |
+| 5432/TCP | Open | PostgreSQL | 8.3.0 - 8.3.7 |
+| 5900/TCP | Open | VNC | Protocol 3.3 |
+
+All three ports were open and accessible from Kali Linux.
+
+The results confirm that the affected services identified in Lab 1 are still running and reachable within the lab environment. However, open ports alone do not confirm successful exploitation.
+
+<img width="627" height="277" alt="Screenshot 2026-12-23 214510" src="https://github.com/user-attachments/assets/7383301c-cce1-4b64-9813-2e30a58d840d" />
+
+## Step 6: Exploitability Assessment
+
+The exploitability of the three selected vulnerabilities was assessed based on the Nessus findings, CVE information, CVSS calculations, CWE mappings and lab environment verification.
+
+### 6.1 Exploitability Summary
+
+| Vulnerability | Port | Service Reachable | Exploitability |
+|---|---|---|---|
+| VNC Server Weak Password | 5900 | Yes | Likely Exploitable |
+| SSL Version 2 and 3 Protocol Detection | 25, 5432 | Yes | Conditionally Exploitable |
+| Debian OpenSSH/OpenSSL RNG Weakness | 25, 5432 | Yes | Potentially Exploitable |
+
+### 6.2 VNC Server Weak Password
+
+**Conclusion: Likely Exploitable**
+
+The VNC service is running on port 5900 and is accessible from Kali Linux. Nessus detected a weak password, indicating that unauthorized access may be possible.
+
+### 6.3 SSL Version 2 and 3 Protocol Detection
+
+**Conclusion: Conditionally Exploitable**
+
+The affected SMTP and PostgreSQL services are accessible on ports 25 and 5432. Nessus confirmed that outdated SSL protocols are enabled. Exploitation depends on specific protocol, cipher and traffic interception conditions.
+
+### 6.4 Debian OpenSSH/OpenSSL RNG Weakness
+
+**Conclusion: Potentially Exploitable**
+
+The affected services are accessible within the lab network. Nessus identified the cryptographic weakness associated with CVE-2008-0166. Exploitability depends on whether vulnerable cryptographic keys are still being used.
+
+
+## Overall Conclusion
+
+This lab successfully analysed three vulnerabilities identified during Lab 1 through CVE verification, CVSS calculation, CWE mapping and lab environment verification.
+
+The results demonstrate that vulnerability severity scores do not necessarily represent actual risk or exploitability. Environmental conditions, service accessibility and attack requirements must also be considered.
+

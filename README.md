@@ -605,3 +605,76 @@ Nmap identified PostgreSQL version 8.3.0 - 8.3.7. The official vendor website co
 - No additional interactive authentication test was performed.
 - The outdated PostgreSQL version was identified through manual validation rather than a specific Nessus vulnerability finding.
 - No False Positive or Accepted Risk verdict was assigned because the available evidence did not support these classifications.
+
+
+# Lab 4 – Risk-Based Vulnerability Prioritisation
+
+## Objective
+
+To prioritise vulnerabilities based on actual risk rather than relying solely on CVSS severity scores by considering exploitability, impact and exposure.
+
+## Step 1: Risk Scoring Table
+
+Five vulnerabilities from Lab 1 were selected and assessed using the risk scoring criteria.
+
+| No. | Vulnerability | Original CVSS | Exploitability (1-5) | Impact (1-5) | Exposure (1-5) | Total Score (/15) | Risk Level |
+|---|---|---|---|---|---|---|---|
+| 1 | Bind Shell Backdoor Detection | 9.8 (v3.0) | 5 | 5 | 3 | 13 | Critical |
+| 2 | VNC Server Weak Password | 10.0 (v2.0) | 5 | 5 | 3 | 13 | Critical |
+| 3 | Ubuntu Linux 8.04 End of Life | 10.0 (v3.0) | 4 | 5 | 3 | 12 | High |
+| 4 | Debian OpenSSH/OpenSSL RNG Weakness | 10.0 (v2.0) | 4 | 4 | 3 | 11 | High |
+| 5 | SSL Version 2 and 3 Protocol Detection | 9.8 (v3.0) | 3 | 4 | 3 | 10 | High |
+
+### Environmental Context
+
+Metasploitable 2 (192.168.56.104) is reachable from Kali Linux through an internal virtual network.
+
+This increases the exposure of the vulnerable services within the lab environment because they can be accessed directly from Kali Linux.
+
+Therefore, all five vulnerabilities were assigned an exposure score of 3/5. A higher score was not assigned because internet-facing exposure was not established.
+
+## Step 2: Risk Ranking and Justification
+
+### Rank 1: Bind Shell Backdoor Detection
+
+**Risk Score: 13/15 (Critical)**
+
+The bind shell service allows unauthorized root-level access without authentication, as indicated by the Nessus evidence. It is ranked first because it presents an immediate risk of complete system compromise.
+
+### Rank 2: VNC Server Weak Password
+
+**Risk Score: 13/15 (Critical)**
+
+The VNC service uses a weak default password that may allow unauthorized remote access. It is ranked below the bind shell because authentication is still required and the actual level of system access has not been independently verified.
+
+### Rank 3: Ubuntu Linux 8.04 End of Life
+
+**Risk Score: 12/15 (High)**
+
+The operating system no longer receives security updates, leaving it exposed to known vulnerabilities. It is ranked third because multiple security weaknesses may remain unpatched across the system.
+
+### Rank 4: Debian OpenSSH/OpenSSL RNG Weakness
+
+**Risk Score: 11/15 (High)**
+
+Predictable cryptographic key generation may compromise sensitive encrypted information. Exploitability depends on whether vulnerable cryptographic keys are still being used.
+
+### Rank 5: SSL Version 2 and 3 Protocol Detection
+
+**Risk Score: 10/15 (High)**
+
+The affected services support outdated SSL protocols and insecure cipher suites. It is ranked fifth because exploitation generally depends on specific communication and traffic interception conditions.
+
+## Step 3: Highlight One Example
+
+**Example: Unauthenticated Information Disclosure**
+
+- CVSS Score: 5.3 (Medium)
+- Exposure: Internet-facing
+- Authentication: Not required
+
+Although this vulnerability has a Medium CVSS score, it is accessible from the Internet and does not require authentication. This increases the likelihood of exploitation by external attackers.
+
+Therefore, this Medium CVSS vulnerability may have a higher remediation priority than a High CVSS vulnerability that is only accessible within an internal network.
+
+This hypothetical example demonstrates that actual risk depends on exploitability, impact and exposure rather than CVSS severity alone.
